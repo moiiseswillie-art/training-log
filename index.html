@@ -95,6 +95,14 @@ a{color:var(--blue)}
     <ol class="mob" id="mob"></ol>
   </section>
   <section class="info">
+    <h2>Retest every deload week</h2>
+    <ul class="plain" id="bench"></ul>
+  </section>
+  <section class="info">
+    <h2>Weekly check in</h2>
+    <ul class="plain" id="chk"></ul>
+  </section>
+  <section class="info">
     <h2>If you train on insulin</h2>
     <ul class="plain" id="glu"></ul>
     <p class="fine" id="gsrc"></p>
@@ -139,7 +147,7 @@ a{color:var(--blue)}
 
   function phaseText(){
     if(week<=G.rampWeeks) return '<strong>Ramp week.</strong> 2 sets per exercise, stop 3 reps short of failure, bike or incline treadmill for sprints.';
-    if(week%G.deloadEvery===0) return '<strong>Deload week.</strong> About 40 percent fewer sets. Keep the weights.';
+    if(week%G.deloadEvery===0) return '<strong>Deload week.</strong> About 40 percent fewer sets. Keep the weights. Retest your benchmarks.';
     return '<strong>Full loading.</strong> Stop compound sets 1 to 2 reps short of failure.';
   }
 
@@ -167,7 +175,7 @@ a{color:var(--blue)}
   }
 
   function weeklyNote(ex){
-    for(var i=0;i<ex.weekly.length;i++) if(week<=ex.weekly[i].upTo) return ex.weekly[i].text;
+    for(var i=0;i<ex.weekly.length;i++){var e=ex.weekly[i]; if(e.when?e.when(week):week<=e.upTo) return e.text;}
   }
 
   function progress(){
@@ -257,6 +265,8 @@ a{color:var(--blue)}
   // info sections
   $("warm").textContent=G.warmup;
   $("mob").innerHTML=G.mobility.map(function(m){return "<li>"+esc(m)+"</li>"}).join("");
+  $("bench").innerHTML=G.benchmarks.map(function(m){return "<li>"+esc(m)+"</li>"}).join("");
+  $("chk").innerHTML=G.checkins.map(function(m){return "<li>"+esc(m)+"</li>"}).join("");
   $("glu").innerHTML=G.glucose.map(function(m){return "<li>"+esc(m)+"</li>"}).join("");
   $("gsrc").innerHTML='Source: <a href="'+G.glucoseSource.url+'" target="_blank" rel="noopener">'+esc(G.glucoseSource.label)+'</a>. Doses are yours to set with your doctor.';
   $("src").innerHTML=G.sources.map(function(s){return '<li><a href="'+s.url+'" target="_blank" rel="noopener">'+esc(s.label)+'</a></li>'}).join("");
