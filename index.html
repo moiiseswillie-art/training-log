@@ -108,6 +108,14 @@ body.off-train .rest{display:none!important}
 .rest button{border:0;border-radius:999px;background:var(--bg);color:var(--ink);padding:8px 14px;font-size:.85rem;font-weight:700;cursor:pointer}
 .view[hidden]{display:none}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.step{margin:34px 0 4px;font:800 1.3rem/1 var(--f);font-stretch:75%}
+.step small{color:var(--mute);font-weight:500;font-size:.8rem;font-stretch:100%;margin-left:6px}
+ul.steps{list-style:none;margin:8px 0 0;padding:0}
+.st{display:flex;gap:14px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line)}
+.tk{flex:0 0 auto;width:36px;height:36px;border-radius:50%;border:2px solid var(--line);background:transparent;cursor:pointer}
+.tk[aria-pressed="true"]{background:var(--gold);border-color:var(--gold)}
+.st .sb{flex:1}.st .sb b{display:block;font-weight:700}.st .sb span{display:block;color:var(--mute);font-size:.88rem;line-height:1.35}
+.st.on .sb b{color:var(--mute);text-decoration:line-through;text-decoration-color:var(--line)}
 </style>
 </head>
 <body>
@@ -174,10 +182,12 @@ body.off-train .rest{display:none!important}
   function setsForWeek(ex,w){if(w<=G.rampWeeks)return Math.min(ex.sets,2);if(w%G.deloadEvery===0)return Math.max(1,Math.ceil(ex.sets*0.6));return ex.sets}
   function key(w,d,e){return w+"|"+d+"|"+e}
   function arr(w,d,e){return log[key(w,d,e)]||[]}
-  function dayPct(w,d){var done=0,tot=0;G.days[d].exercises.forEach(function(ex,e){var n=setsForWeek(ex,w),a=arr(w,d,e);for(var i=0;i<n;i++){tot++;if(a[i])done++}});return tot?Math.round(done/tot*100):0}
+  function dayPct(w,d){var done=0,tot=0;
+    G.warm[d].forEach(function(_,i){tot++;if(log[w+"|"+d+"|w"+i])done++});G.cool[d].forEach(function(_,i){tot++;if(log[w+"|"+d+"|c"+i])done++});G.days[d].exercises.forEach(function(ex,e){var n=setsForWeek(ex,w),a=arr(w,d,e);for(var i=0;i<n;i++){tot++;if(a[i])done++}});return tot?Math.round(done/tot*100):0}
   function weekPct(w){var s=0;G.days.forEach(function(_,d){s+=dayPct(w,d)});return Math.round(s/G.days.length)}
   function phaseName(w){return w<=G.rampWeeks?"Ramp":(w%G.deloadEvery===0?"Deload":"Full loading")}
-  function weeklyNote(ex){for(var i=0;i<ex.weekly.length;i++){var e=ex.weekly[i];if(e.when(week))return e.text}}
+  function weeklyEntry(ex){for(var i=0;i<ex.weekly.length;i++){var e=ex.weekly[i];if(e.when(week))return e}}
+  function stepRows(list,pre){return list.map(function(m,i){var on=!!log[week+"|"+dayIdx+"|"+pre+i];return '<li class="st'+(on?' on':'')+'"><button type="button" class="tk" data-s="'+pre+i+'" aria-pressed="'+on+'" aria-label="'+esc(m[0])+' done"></button><div class="sb"><b>'+esc(m[0])+'</b><span>'+esc(m[1])+'</span></div>'+(m[2]?'<a class="pl" href="'+yt(m[2])+'" target="_blank" rel="noopener" aria-label="Watch '+esc(m[0])+'">\u25B6</a>':'')+'</li>'}).join("")}
 
   function renderStrip(){
     var h="";for(var w=1;w<=CAMP;w++){h+='<button type="button" class="cell'+(w===week?' cur':'')+(w%G.deloadEvery===0?' dl':'')+'" data-w="'+w+'" aria-label="Week '+w+', '+weekPct(w)+' percent done"><i style="--h:'+weekPct(w)+'%"></i></button>'}
@@ -190,18 +200,18 @@ body.off-train .rest{display:none!important}
     var day=G.days[dayIdx],ww=G.weekWhy(week),p=dayPct(week,dayIdx);
     var h='<h2 class="title">'+esc(day.name)+'</h2><p class="focus">'+esc(day.focus)+'</p>';
     h+='<details class="note"><summary>'+esc(ww.t)+'<span>Why this week</span></summary><p>'+esc(ww.b)+'</p><p>'+esc(G.dayWhy[dayIdx])+'</p></details>';
-    h+='<ul class="exs">';
+    h+='<h3 class="step">1. Warm up <small>about 6 minutes</small></h3><ul class="steps">'+stepRows(G.warm[dayIdx],"w")+'</ul><h3 class="step">2. Lift and train</h3><ul class="exs">';
     day.exercises.forEach(function(ex,e){
       var n=setsForWeek(ex,week),a=arr(week,dayIdx,e),all=true,dots="";
       for(var i=0;i<n;i++){var on=!!a[i];if(!on)all=false;dots+='<button type="button" class="dot" data-e="'+e+'" data-i="'+i+'" aria-pressed="'+on+'" aria-label="'+esc(ex.name)+' set '+(i+1)+'">'+(i+1)+'</button>'}
       var tg=ex.kind==="log"?n+' × '+(ex.reps[0]===ex.reps[1]?ex.reps[0]:ex.reps[0]+'–'+ex.reps[1]):n+(n===1?' block':' sets');
-      var id=G.videos[ex.name],isOpen=!!open[dayIdx+"|"+e];
-      var note=ex.weekly?weeklyNote(ex):ex.note;
+      var we=ex.weekly?weeklyEntry(ex):null,id=(we&&we.v)||G.videos[ex.name],isOpen=!!open[dayIdx+"|"+e];
+      var note=we?we.text:ex.note;
       var extras=(G.extraVideos[ex.name]||[]).map(function(v){return '<a class="chip" href="'+yt(v[1])+'" target="_blank" rel="noopener">▶ '+esc(v[0])+'</a>'}).join("");
       h+='<li class="ex'+(all?' done':'')+'"><div class="top"><button type="button" class="nm" data-o="'+e+'" aria-expanded="'+isOpen+'">'+esc(ex.name)+'<span class="tg">'+tg+'</span></button>'+(id?'<a class="pl" href="'+yt(id)+'" target="_blank" rel="noopener" aria-label="Watch how to do '+esc(ex.name)+'">▶</a>':'')+'</div><div class="dots">'+dots+'</div>'+
         (isOpen?'<div class="more"><p>'+esc(note)+'</p>'+(ex.kind==="log"?'<p class="fine">Go heavier when you hit the top reps on every set.</p>':'')+(extras?'<div class="chips">'+extras+'</div>':'')+'</div>':'')+'</li>';
     });
-    h+='</ul>';
+    h+='</ul><h3 class="step">3. Cool down <small>about 4 minutes</small></h3><ul class="steps">'+stepRows(G.cool[dayIdx],"c")+'</ul>';
     if(p>=100)h+='<div class="done-banner">Session done. That is one more block in the bank.</div>';
     $("day").innerHTML=h;
   }
@@ -236,6 +246,8 @@ body.off-train .rest{display:none!important}
   $("strip").addEventListener("click",function(ev){var c=ev.target.closest("[data-w]");if(!c)return;week=+c.getAttribute("data-w");S.set("tp_week",week);render()});
   $("days").addEventListener("click",function(ev){var c=ev.target.closest("[data-d]");if(!c)return;dayIdx=+c.getAttribute("data-d");S.set("tp_day",dayIdx);renderDays();renderDay()});
   $("day").addEventListener("click",function(ev){
+    var sp=ev.target.closest("[data-s]");
+    if(sp){var sk=week+"|"+dayIdx+"|"+sp.getAttribute("data-s");log[sk]=!log[sk];S.set("tp_done",log);renderStrip();renderDays();renderDay();return}
     var o=ev.target.closest("[data-o]");
     if(o){var k0=dayIdx+"|"+o.getAttribute("data-o");open[k0]=!open[k0];renderDay();return}
     var d=ev.target.closest(".dot");if(!d)return;

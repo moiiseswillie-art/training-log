@@ -12,7 +12,14 @@ window.PROGRAM = {
       { name: "Bulgarian split squat", kind: "log", sets: 3, reps: [8, 10], inc: 5, note: "Each leg. Weight is per dumbbell." },
       { name: "Standing calf raise", kind: "log", sets: 3, reps: [12, 15], inc: 5, note: "Pause at the bottom. Protects ankles and Achilles." },
       { name: "Pallof press", kind: "log", sets: 3, reps: [10, 12], inc: 2.5, note: "Each side. Anti rotation core." },
-      { name: "45 degree back extension", kind: "log", sets: 3, reps: [10, 12], inc: 5, note: "Pause at the top. Lower back and spinal erectors." }
+      { name: "45 degree back extension", kind: "log", sets: 3, reps: [10, 12], inc: 5, note: "Pause at the top. Lower back and spinal erectors." },
+      { name: "Wildcard finisher", kind: "check", sets: 1, weekly: [
+          { when: function(w){return (w-1)%5==0}, text: "Sled push: 6 trips of 20 m. Heavy and low. Rest 60 seconds.", v: "QaTrePoCT4g" },
+          { when: function(w){return (w-1)%5==1}, text: "Jump squats: 4 sets of 6. Jump as high as you can. Rest 90 seconds.", v: "h5TmdMMtIT4" },
+          { when: function(w){return (w-1)%5==2}, text: "Farmer carry: 4 trips of 30 m. Walk tall with a heavy weight in each hand.", v: "NH7Xv-7NQNQ" },
+          { when: function(w){return (w-1)%5==3}, text: "Kettlebell swings: 5 sets of 12. Snap the hips. Rest 60 seconds.", v: "bDCeXbMJVNs" },
+          { when: function(w){return (w-1)%5==4}, text: "Assault bike: 6 rounds of 20 seconds all out, 100 seconds easy.", v: "o7H1EdgzNng" }
+        ]}
     ]},
     { name: "Upper strength and rotation", short: "Upper", focus: "Press, row, medicine ball throws, core", warmup: true, exercises: [
       { name: "Medicine ball rotational throw", kind: "check", sets: 4, note: "4 x 5 each side against a wall. Fast and explosive. This is the boxer style power." },
@@ -23,7 +30,14 @@ window.PROGRAM = {
       { name: "Cable woodchop", kind: "log", sets: 3, reps: [10, 12], inc: 2.5, note: "Each side. Obliques and rotation." },
       { name: "Landmine serratus punch", kind: "log", sets: 2, reps: [10, 12], inc: 5, note: "Each side. Punch the shoulder blade forward, ribs down. Serratus and rotational power." },
       { name: "Hanging leg raise", kind: "log", sets: 3, reps: [8, 12], inc: 0, note: "Bodyweight. Add reps first. Lower abs." },
-      { name: "Dead hang", kind: "check", sets: 2, note: "Max hold, shoulders active. Grip and shoulder health. Note your best time and beat it." }
+      { name: "Dead hang", kind: "check", sets: 2, note: "Max hold, shoulders active. Grip and shoulder health. Note your best time and beat it." },
+      { name: "Wildcard finisher", kind: "check", sets: 1, weekly: [
+          { when: function(w){return (w-1)%5==0}, text: "Shadow boxing: 3 rounds of 3 minutes. Stay light on your feet. Move your head.", v: "KidSVNv0WcY" },
+          { when: function(w){return (w-1)%5==1}, text: "Heavy bag: 4 rounds of 2 minutes. Hard punches, 1 minute off.", v: "kbgkeTTSau8" },
+          { when: function(w){return (w-1)%5==2}, text: "Medicine ball throws: 4 sets of 6 each side. As fast as you can.", v: "o9BC7lgN1bo" },
+          { when: function(w){return (w-1)%5==3}, text: "HYROX style circuit: watch the video, pick 3 moves, do 4 rounds with little rest.", v: "-4jcHllEC_Y" },
+          { when: function(w){return (w-1)%5==4}, text: "Plyo push ups: 4 sets of 5. Hands leave the floor. Rest 90 seconds.", v: "Y-uF4F3mQIs" }
+        ]}
     ]},
     { name: "Sprints, mobility and core", short: "Sprints", focus: "Conditioning, vascular health, ankles and hips", warmup: false, exercises: [
       { name: "Warm up, 15 minutes", kind: "check", sets: 1, note: "Easy bike, leg swings, then 3 build up runs at 50, 70 and 85 percent. Never sprint cold." },
@@ -47,7 +61,14 @@ window.PROGRAM = {
       { name: "Walking lunge", kind: "log", sets: 3, reps: [10, 12], inc: 5, note: "Each leg. Dumbbells at your sides." },
       { name: "Leg curl", kind: "log", sets: 3, reps: [10, 12], inc: 5, note: "Seated or lying." },
       { name: "Copenhagen plank", kind: "check", sets: 3, note: "20 seconds each side. Adductors, groin and hip joint health." },
-      { name: "Sled push or farmer carry", kind: "check", sets: 4, note: "20 m each. Legs, grip and conditioning." }
+      { name: "Sled push or farmer carry", kind: "check", sets: 4, note: "20 m each. Legs, grip and conditioning." },
+      { name: "Wildcard finisher", kind: "check", sets: 1, weekly: [
+          { when: function(w){return (w-1)%5==0}, text: "Kettlebell swings: 5 sets of 15. Snap the hips. Rest 60 seconds.", v: "bDCeXbMJVNs" },
+          { when: function(w){return (w-1)%5==1}, text: "Sled push: 5 trips of 20 m. Drive through the floor.", v: "QaTrePoCT4g" },
+          { when: function(w){return (w-1)%5==2}, text: "Jump squats: 4 sets of 8. Land soft.", v: "h5TmdMMtIT4" },
+          { when: function(w){return (w-1)%5==3}, text: "Farmer carry: 4 trips of 30 m. Do not let your shoulders slump.", v: "NH7Xv-7NQNQ" },
+          { when: function(w){return (w-1)%5==4}, text: "Assault bike: 8 rounds of 15 seconds all out, 75 seconds easy.", v: "o7H1EdgzNng" }
+        ]}
     ]},
     { name: "Upper and conditioning", short: "Upper B", focus: "Fast pressing, overhead press, pulls, bag or bike rounds", warmup: true, exercises: [
       { name: "Dumbbell push press", kind: "check", sets: 4, note: "4 x 4 with a moderate load. Dip and drive with the legs, punch the weight up fast. Full rest." },
@@ -134,20 +155,20 @@ window.PROGRAM.moreVideos = [["40 min HYROX style HIIT","-4jcHllEC_Y"],["Build a
 
 // Why each day matters. Facts, kept modest.
 window.PROGRAM.dayWhy = [
-  "Heavy squat and hinge patterns load the biggest muscles you have, which is where most of your muscle and calorie burn lives. Jumps go first while fresh because power is the quality that fades fastest with fatigue. Calves and back extensions protect ankles and spine.",
-  "Rotational throws train fast force through the hips and trunk, the same chain a boxer punches with. Rows and pressing build the thick upper back and chest. Face pulls and serratus work keep shoulders healthy under heavier loads.",
-  "Sprints and 4 x 4 intervals raise VO2max, a strong predictor of long term health, and in studies improve insulin sensitivity for days afterward. The mobility block works the ankles, feet and hips you flagged. Core work here is anti movement stability, not crunches.",
-  "Kettlebell swings and speed deadlifts train fast hip power, the same thing that drives a punch and a sprint, at light loads so strength keeps rising without adding size. Glutes and hamstrings drive sprinting and jumping. Hip thrusts hit glutes hardest at the top of the lift, the trap bar deadlift is a lower back friendly heavy pull, and Copenhagen planks strengthen adductors, which are a common weak link in running and rotation.",
-  "Push press and plyo push ups train fast pressing power. Overhead pressing and single arm rows build shoulders and mid back thickness. Incline and spider curls hit the long and short biceps heads. The finisher is 12 minutes of hard and easy rounds, a built in conditioning dose without a separate cardio day."
+  "Big leg lifts build the most muscle and burn the most calories. Jumps come first, while you are fresh, because speed fades fast when you are tired.",
+  "Throws train fast power from your hips and trunk, like a punch. Rows and presses build a thick back and chest.",
+  "Sprints make your heart and lungs stronger and help your body use sugar better. Mobility opens your ankles and hips. Core work keeps your trunk tight.",
+  "Swings and speed lifts train fast hips, the same power you use to punch and sprint. Hip thrusts and deadlifts build glutes and hamstrings.",
+  "Push press and plyo push ups train fast pressing. Overhead press and rows build shoulders and back. The finisher is your conditioning."
 ];
 // What this week does for you. Facts, not hype.
 window.PROGRAM.weekWhy = function(w){
-  if(w<=2) return {t:"Ramp: teach the body the work", b:"Your muscle adapts in weeks but tendons and joints take months. Two sets and stopping 3 reps short lets you practise form, find starting weights and avoid the soreness spike that makes people quit. Sprints are on a bike or incline so the tendons see speed without the impact."};
-  if(w%5===0) return {t:"Deload: where the growth gets locked in", b:"Fatigue builds faster than fitness over four hard weeks. About 40 percent fewer sets with the same weights keeps strength while joints and nervous system recover. Strength holds well on reduced volume for a week or two. Retest your benchmarks now so you can see real progress."};
-  if(w%5===1) return {t:"Block restart: new weights, clean reps", b:"Start each lift where last block's top set ended, minus a rep. Double progression says: hit the top of the rep range on every set, then add weight. Small steady jumps beat big ones for tendon health and keep progress measurable week to week."};
-  if(w%5===2) return {t:"Build: reps go up at the same weight", b:"Muscle growth follows total hard sets near failure and progressive tension. Beating last week's reps by one is progressive overload in its simplest form. Weights stay put until every set reaches the top of the range."};
-  if(w%5===3) return {t:"Overload: weight goes up where earned", b:"Any lift where you hit the top reps on every set gets heavier now. The heavier load forces new adaptation. This is the main answer to slow progress: a rule that tells you when to add weight so you never guess."};
-  return {t:"Peak: hardest week before deload", b:"Highest accumulated fatigue and the best chance to set rep records. Stop compound lifts 1 to 2 reps short of failure, not at it. Sleep and protein matter most this week. A deload follows, so push cleanly."};
+  if(w<=2) return {t:"Ramp: ease back in", b:"Your muscles come back fast. Your joints and tendons need longer. So you do less now. That means fewer sets, easy weights and no big soreness."};
+  if(w%5===0) return {t:"Deload: recover and lock it in", b:"After four hard weeks you are tired. Fewer sets this week lets your body catch up and get stronger. Keep the same weights. Test your benchmarks."};
+  if(w%5===1) return {t:"New block: clean reps", b:"Start a little lighter than last block. Hit every rep with good form. Small steady jumps in weight work better than big ones."};
+  if(w%5===2) return {t:"Build: more reps", b:"Same weight as last week. Try for one more rep on every set. More reps is how you get stronger without getting bigger."};
+  if(w%5===3) return {t:"Push: add weight", b:"If you hit the top reps on every set, make it heavier now. A heavier weight forces your body to adapt."};
+  return {t:"Peak: best week of the block", b:"This is the hardest week. Leave 1 or 2 reps in the tank. Sleep and protein matter most. Rest comes next."};
 };
 
 // Four month projection and checkpoints, for tracking and filming.
@@ -168,4 +189,20 @@ window.PROGRAM.checkpoints = [
   { w: 13, film: "Same photos. Film a heavy lift and compare with week 1 weights." },
   { w: 15, film: "Deload week: retest benchmarks. Film the full hybrid finisher." },
   { w: 16, film: "Final checkpoint. Side by side photos and a full transformation clip." }
+];
+
+// Warm up and cool down, built into every day. Plain words.
+window.PROGRAM.warm = [
+  [["Ankle rocks","Knee over toes, heel down. Loosens your ankles for squats.","ElrpduJn92Y"],["Hip circles","Big slow circles with your knee. Oils the hip joint.","2mY_PkJ4Hl4"],["90/90 switches","Sit, flip your knees side to side. Opens the hips.","m51AZSXMvEA"],["World's greatest stretch","Lunge, twist, reach. Wakes up the whole body.","-CiWQ2IvY34"],["Bodyweight squats","10 slow ones. Grease the groove before the weight.",""]],
+  [["Open book","Lie on your side, open your top arm like a book. Frees the upper back.","YMswmjk7Qj4"],["Wall slides","Slide your arms up a wall. Wakes up the shoulders.","tWDGEyMWv10"],["Light face pulls","2 easy sets of 15. Turns on your upper back.","rep-qVOkqgk"],["Dead bug","Slow arms and legs, belly tight. Braces your trunk.","GbSC02oU3To"],["Arm swings","20 big swings across your chest. Warms the shoulders.",""]],
+  [["Ankle rocks","Loosens your ankles for running.","ElrpduJn92Y"],["Hip circles","Frees the hips before sprinting.","2mY_PkJ4Hl4"],["World's greatest stretch","Opens hips and back together.","-CiWQ2IvY34"],["3 build up runs","Run at half, then most, then fast. Never sprint cold.",""]],
+  [["Hip circles","Frees your hips before heavy hinging.","2mY_PkJ4Hl4"],["90/90 switches","Opens the hips.","m51AZSXMvEA"],["Cossack squats","Side to side squat. Stretches inner thighs and hips.","nLNqEQ4B6XI"],["Dead bug","Braces your trunk for deadlifts.","GbSC02oU3To"]],
+  [["Open book","Frees the upper back.","YMswmjk7Qj4"],["Wall slides","Wakes up the shoulders.","tWDGEyMWv10"],["Light face pulls","2 easy sets of 15.","rep-qVOkqgk"],["Easy push ups","10 slow ones. Warms the chest and shoulders.",""]]
+];
+window.PROGRAM.cool = [
+  [["Couch stretch","60 seconds each side. Stretches the front of the hip and thigh.","Fg-lwNBzVV8"],["Pigeon stretch","45 seconds each side. Loosens the glutes.","1o7awuDGzag"]],
+  [["Open book","10 each side. Frees the back after pressing.","YMswmjk7Qj4"],["Dead hang","Hang for as long as you can. Stretches the shoulders and spine.","6LpU-wxLcWw"]],
+  [["Frog stretch","45 seconds. Opens the inner hips.","dUuZLrUOmhU"],["Couch stretch","60 seconds each side. Fixes tight hip flexors after sprints.","Fg-lwNBzVV8"]],
+  [["Pigeon stretch","45 seconds each side.","1o7awuDGzag"],["Frog stretch","45 seconds.","dUuZLrUOmhU"]],
+  [["Open book","10 each side.","YMswmjk7Qj4"],["Wall slides","12 slow reps.","tWDGEyMWv10"]]
 ];
