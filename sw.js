@@ -1,4 +1,4 @@
-var CACHE = "athlete-log-v2";
+var CACHE = "athlete-log-v3";
 var FILES = ["./", "index.html", "program.js", "manifest.webmanifest", "icon.svg"];
 self.addEventListener("install", function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) { return c.addAll(FILES); }));

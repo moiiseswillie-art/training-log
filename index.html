@@ -72,6 +72,30 @@ a{color:var(--blue)}
 .pre button{flex:1;white-space:nowrap;padding:0 4px;height:42px;border-radius:10px;border:1px solid var(--line);background:var(--card2);color:var(--ink);font:600 .95rem var(--sans);cursor:pointer}
 .stop{flex:0 0 auto;height:42px;padding:0 12px;border-radius:10px;border:1px solid var(--line);background:transparent;color:var(--muted);cursor:pointer;font:600 .95rem var(--sans)}
 .reset{margin-top:14px;background:transparent;border:1px solid var(--line);color:var(--muted);border-radius:999px;padding:8px 14px;cursor:pointer;font:600 .9rem var(--sans)}
+
+.tab{display:flex;flex-direction:column;align-items:center;gap:4px;padding:8px 2px 7px}
+.tab .mr{--p:0;width:30px;height:30px;border-radius:50%;background:conic-gradient(var(--ok) calc(var(--p)*1%),var(--card2) 0);display:grid;place-items:center;font:700 .7rem var(--sans);color:var(--ink)}
+.tab .mr i{width:22px;height:22px;border-radius:50%;background:var(--card);display:grid;place-items:center;font-style:normal}
+.tab[aria-selected="true"] .mr i{background:var(--blue)}
+.tab.full .mr i{background:var(--ok);color:#06241A}
+.hero{display:grid;grid-template-columns:auto 1fr;gap:14px;align-items:center;background:linear-gradient(135deg,var(--card),var(--card2));border:1px solid var(--line);border-radius:var(--r);padding:14px;margin-top:14px}
+.hero .ring{width:72px;height:72px}.hero .ring span{width:56px;height:56px;font-size:1.1rem}
+.hero h2{font:800 1.35rem/1.1 var(--disp);margin:0 0 4px;color:var(--tape)}
+.hero p{margin:0;font-size:.92rem;color:var(--ink)}
+.stats{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.chip{font:600 .8rem var(--sans);padding:4px 10px;border-radius:999px;background:var(--card2);border:1px solid var(--line);color:var(--muted)}
+.chip b{color:var(--ink)}
+.why{margin:0 0 14px;background:var(--card);border:1px solid var(--line);border-radius:var(--r)}
+.why summary{cursor:pointer;padding:12px 14px;font-weight:600;list-style:none;color:var(--tape)}
+.why summary::-webkit-details-marker{display:none}
+.why p{margin:0;padding:0 14px 14px;font-size:.93rem;color:var(--ink)}
+.watch{display:inline-flex;align-items:center;gap:6px;margin:0 8px 10px 0;padding:6px 12px;border-radius:999px;background:#FF3B3B22;border:1px solid #FF5A5A66;color:#FF9A9A;text-decoration:none;font:600 .85rem var(--sans)}
+.watch:hover{background:#FF3B3B44}
+.links{display:flex;flex-wrap:wrap;margin:2px 0 0}
+.mobrow{margin:6px 0 0;display:flex;flex-wrap:wrap}
+.mobrow .watch{margin:0 6px 6px 0;font-size:.8rem;padding:4px 10px}
+.pop{animation:pop .35s ease-out}
+@keyframes pop{0%{transform:scale(.92)}60%{transform:scale(1.04)}100%{transform:scale(1)}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
@@ -87,12 +111,19 @@ a{color:var(--blue)}
   </header>
   <p class="phase" id="phase"></p>
   <nav class="tabs" id="tabs" role="tablist" aria-label="Training days"></nav>
+  <div class="hero" id="hero"></div>
   <main id="day"></main>
 
   <section class="info">
     <h2>Mobility routine</h2>
     <p class="fine" id="warm"></p>
     <ol class="mob" id="mob"></ol>
+  </section>
+  <section class="info">
+    <h2>Watch more</h2>
+    <p class="fine">Hybrid and HYROX style sessions from around the world. Links open YouTube and Instagram.</p>
+    <div class="mobrow" id="more"></div>
+    <ul class="plain" id="soc"></ul>
   </section>
   <section class="info">
     <h2>Retest every deload week</h2>
@@ -178,6 +209,22 @@ a{color:var(--blue)}
     for(var i=0;i<ex.weekly.length;i++){var e=ex.weekly[i]; if(e.when?e.when(week):week<=e.upTo) return e.text;}
   }
 
+  function watchLinks(ex){
+    var h='',id=G.videos[ex.name];
+    if(id) h+=watchBtn("Watch how",id);
+    (G.extraVideos[ex.name]||[]).forEach(function(v){h+=watchBtn(v[0],v[1])});
+    return h?'<div class="links">'+h+'</div>':'';
+  }
+  function yt(id){return "https://www.youtube.com/watch?v="+id}
+  function watchBtn(label,id,cls){return '<a class="watch" href="'+yt(id)+'" target="_blank" rel="noopener">&#9654; '+esc(label)+'</a>'}
+  function dayPct(w,d){
+    var done=0,total=0;
+    G.days[d].exercises.forEach(function(ex,e){var n=setsForWeek(ex,w),en=entry(w,d,e)||[];
+      for(var i=0;i<n;i++){total++;var s=en[i];if(ex.kind==="check"?s===true:(s&&s.done))done++}});
+    return total?Math.round(done/total*100):0;
+  }
+  function totalSessions(){var c=0;for(var w=1;w<=52;w++)for(var d=0;d<G.days.length;d++)if(dayPct(w,d)>=100)c++;return c}
+  function streak(){var c=0;for(var w=week;w>=1;w--){var ok=0;for(var d=0;d<G.days.length;d++)if(dayPct(w,d)>=100)ok++;if(ok>=3)c++;else if(w!==week)break;else if(w===week)continue}return c}
   function progress(){
     var done=0,total=0, day=G.days[dayIdx];
     day.exercises.forEach(function(ex,e){
@@ -192,7 +239,12 @@ a{color:var(--blue)}
     $("phase").innerHTML=phaseText();
     Array.prototype.forEach.call($("tabs").children,function(b,i){b.setAttribute("aria-selected",i===dayIdx)});
     var day=G.days[dayIdx], p=progress(), pct=p.total?Math.round(p.done/p.total*100):0;
-    var html='<div class="dayhead"><div><h2>'+esc(day.name)+'</h2><p>'+esc(day.focus)+'</p></div><div class="ring" style="--p:'+pct+'" aria-label="'+p.done+' of '+p.total+' sets done"><span>'+p.done+'/'+p.total+'</span></div></div>';
+    var wsum=0,fullDays=0;
+    Array.prototype.forEach.call($("tabs").children,function(b,i){var q=dayPct(week,i);wsum+=q;if(q>=100)fullDays++;
+      b.querySelector(".mr").style.setProperty("--p",q);b.querySelector("i").textContent=q>=100?"\u2713":"";b.classList.toggle("full",q>=100)});
+    var wp=Math.round(wsum/G.days.length), ww=G.weekWhy(week);
+    $("hero").innerHTML='<div class="ring" style="--p:'+wp+'" aria-label="Week '+wp+' percent done"><span>'+wp+'%</span></div><div><h2>'+esc(ww.t)+'</h2><p>'+esc(ww.b)+'</p><div class="stats"><span class="chip"><b>'+fullDays+'/'+G.days.length+'</b> sessions this week</span><span class="chip"><b>'+totalSessions()+'</b> total sessions</span><span class="chip"><b>'+streak()+'</b> week streak (3+ sessions)</span></div></div>';
+    var html='<div class="dayhead"><div><h2>'+esc(day.name)+'</h2><p>'+esc(day.focus)+'</p></div><div class="ring" style="--p:'+pct+'" aria-label="'+p.done+' of '+p.total+' sets done"><span>'+p.done+'/'+p.total+'</span></div></div>'+'<details class="why"><summary>Why this day works</summary><p>'+esc(G.dayWhy[dayIdx])+'</p></details>';
     day.exercises.forEach(function(ex,e){
       var n=setsFor(ex), en=entry(week,dayIdx,e)||[], complete=true;
       var body="", note=ex.weekly?weeklyNote(ex):ex.note;
@@ -215,7 +267,7 @@ a{color:var(--blue)}
       }
       var target = ex.kind==="log" ? n+' &times; '+(ex.reps[0]===ex.reps[1]?ex.reps[0]:ex.reps[0]+'&ndash;'+ex.reps[1]) : n+(n===1?' block':' sets');
       html+='<article class="ex'+(complete?' complete':'')+'"><div class="exhead"><h3>'+esc(ex.name)+'</h3><span class="target">'+target+'</span></div>'+
-        '<p class="note">'+esc(note)+'</p>'+(ex.kind==="log"?hintFor(ex,dayIdx,e):"")+body+'</article>';
+        '<p class="note">'+esc(note)+'</p>'+watchLinks(ex)+(ex.kind==="log"?hintFor(ex,dayIdx,e):"")+body+'</article>';
     });
     // keep focus on the field being typed in
     var f=document.activeElement, fk=f&&f.getAttribute&&f.getAttribute("data-t")?f.getAttribute("data-t")+"|"+f.getAttribute("data-e")+"|"+f.getAttribute("data-i"):null;
@@ -226,7 +278,7 @@ a{color:var(--blue)}
   // tabs
   G.days.forEach(function(d,i){
     var b=document.createElement("button"); b.className="tab"; b.type="button"; b.setAttribute("role","tab");
-    b.textContent=d.short; b.onclick=function(){dayIdx=i;S.set("tp_day",i);render();window.scrollTo(0,0)};
+    b.innerHTML='<span class="mr"><i></i></span><span>'+esc(d.short)+'</span>'; b.onclick=function(){dayIdx=i;S.set("tp_day",i);render();window.scrollTo(0,0)};
     $("tabs").appendChild(b);
   });
   $("wm").onclick=function(){week=Math.max(1,week-1);S.set("tp_week",week);render()};
@@ -264,7 +316,9 @@ a{color:var(--blue)}
 
   // info sections
   $("warm").textContent=G.warmup;
-  $("mob").innerHTML=G.mobility.map(function(m){return "<li>"+esc(m)+"</li>"}).join("");
+  $("mob").innerHTML=G.mobility.map(function(m,i){var l=(G.mobilityLinks[i]||[]).map(function(v){return watchBtn(v[0],v[1])}).join("");return "<li>"+esc(m)+(l?'<div class="mobrow">'+l+'</div>':'')+"</li>"}).join("");
+  $("more").innerHTML=G.moreVideos.map(function(v){return watchBtn(v[0],v[1])}).join("");
+  $("soc").innerHTML=G.social.map(function(s){return '<li><a href="'+s.url+'" target="_blank" rel="noopener">'+esc(s.label)+'</a></li>'}).join("");
   $("bench").innerHTML=G.benchmarks.map(function(m){return "<li>"+esc(m)+"</li>"}).join("");
   $("chk").innerHTML=G.checkins.map(function(m){return "<li>"+esc(m)+"</li>"}).join("");
   $("glu").innerHTML=G.glucose.map(function(m){return "<li>"+esc(m)+"</li>"}).join("");

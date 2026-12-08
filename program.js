@@ -95,3 +95,53 @@ window.PROGRAM = {
     { label: "Peter Attia training blueprint, Diary of a CEO (summary)", url: "https://shortform.com/podcast/episode/the-diary-of-a-ceo-with-steven-bartlett-2025-10-10-episode-summary-most-replayed-moment-the-7-day-training-blueprint-to-live-longer-peter-attia" }
   ]
 };
+
+// Verified YouTube video ids (each checked live). Opens https://www.youtube.com/watch?v=<id>
+window.PROGRAM.videos = {
+  "Box jumps or jump squats":"LeiLzSU3OXE","Back squat or leg press":"my0tLDaWyDU","Romanian deadlift":"7j-2w4-P14I",
+  "Bulgarian split squat":"SkNsa3eBwLA","Standing calf raise":"Km0QS46bTEA","Pallof press":"nFspBRHke4w",
+  "45 degree back extension":"-MTjHC3NC2s","Medicine ball rotational throw":"o9BC7lgN1bo","Incline dumbbell press":"OC7Qs_SAO2E",
+  "Heavy chest supported row":"ro2vfHfD0DQ","Landmine press":"qFXojXa-RCU","Face pull":"rep-qVOkqgk","Cable woodchop":"gcGNypjIQDo",
+  "Landmine serratus punch":"qFXojXa-RCU","Hanging leg raise":"Pr1ieGZ5atk","Dead hang":"6LpU-wxLcWw",
+  "Warm up, 15 minutes":"DJSqK8hmPZc","Sprints or intervals":"t62tRpLCBaA","Dead bug":"GbSC02oU3To","Suitcase carry":"3RKKnZhhelE",
+  "Ab wheel":"rqiTPdK1c_I","Stomach vacuum":"cub3xhJXsAA","Hip thrust":"pF17m_CXfL0","Trap bar deadlift":"EsqwERaSTMI",
+  "Walking lunge":"Pbmj6xPo-Hw","Leg curl":"t9sTSr-JYSs","Copenhagen plank":"aDsaGBnvDQo","Sled push or farmer carry":"QaTrePoCT4g",
+  "Standing dumbbell overhead press":"Did01dFR3Lk","Single arm dumbbell row":"dFzUjzfih7k","Dips or close grip push up":"yN6Q1UI_xkE",
+  "Prone Y raise":"w1AWGKubE5U","Cable lateral raise":"Sp8be0IFNvk","Incline dumbbell curl":"HhHHBj3qTJ4","Spider curl":"CITtSuda0Fg",
+  "Finisher: heavy bag or assault bike":"kbgkeTTSau8"
+};
+window.PROGRAM.extraVideos = { "Sprints or intervals":[["Norwegian 4x4 explained","mHQRMrYSKQE"],["Assault bike intervals","o7H1EdgzNng"]],
+  "Medicine ball rotational throw":[["Shadow boxing rounds","KidSVNv0WcY"]],
+  "Sled push or farmer carry":[["Farmer carry form","NH7Xv-7NQNQ"]],
+  "Finisher: heavy bag or assault bike":[["Assault bike intervals","o7H1EdgzNng"]] };
+window.PROGRAM.mobilityLinks = [
+  [["Toe yoga","qojzpnKVOcc"],["Tibialis raise","OPEuhclsTUQ"],["Knee to wall ankle rocks","ElrpduJn92Y"]],
+  [["Hip CARs","2mY_PkJ4Hl4"],["90/90 switches","m51AZSXMvEA"],["World's greatest stretch","-CiWQ2IvY34"],["Couch stretch","Fg-lwNBzVV8"],["Cossack squat","nLNqEQ4B6XI"],["Pigeon stretch","1o7awuDGzag"],["Frog stretch","dUuZLrUOmhU"]],
+  [["Open book rotation","YMswmjk7Qj4"]],
+  [["Wall slides","tWDGEyMWv10"]],
+  []
+];
+window.PROGRAM.social = [
+  { label: "HYROX official, Instagram", url: "https://www.instagram.com/hyroxworld/" },
+  { label: "Fergus Crawley, hybrid training, Instagram", url: "https://www.instagram.com/ferguscrawley/" },
+  { label: "The Bodyweight Warrior, Instagram", url: "https://www.instagram.com/thebodyweightwarrior/" }
+];
+window.PROGRAM.moreVideos = [["40 min HYROX style HIIT","-4jcHllEC_Y"],["Build a hybrid athlete program","3Ke4QbFDH4A"],["Hybrid athlete fat loss training (Nick Bare)","94i-oiN28HQ"],["10 minute shadow boxing","KidSVNv0WcY"],["Box jump technique","LeiLzSU3OXE"]];
+
+// Why each day matters. Facts, kept modest.
+window.PROGRAM.dayWhy = [
+  "Heavy squat and hinge patterns load the biggest muscles you have, which is where most of your muscle and calorie burn lives. Jumps go first while fresh because power is the quality that fades fastest with fatigue. Calves and back extensions protect ankles and spine.",
+  "Rotational throws train fast force through the hips and trunk, the same chain a boxer punches with. Rows and pressing build the thick upper back and chest. Face pulls and serratus work keep shoulders healthy under heavier loads.",
+  "Sprints and 4 x 4 intervals raise VO2max, a strong predictor of long term health, and in studies improve insulin sensitivity for days afterward. The mobility block works the ankles, feet and hips you flagged. Core work here is anti movement stability, not crunches.",
+  "Glutes and hamstrings drive sprinting and jumping. Hip thrusts hit glutes hardest at the top of the lift, the trap bar deadlift is a lower back friendly heavy pull, and Copenhagen planks strengthen adductors, which are a common weak link in running and rotation.",
+  "Overhead pressing and single arm rows build shoulders and mid back thickness. Incline and spider curls hit the long and short biceps heads. The finisher is 12 minutes of hard and easy rounds, a built in conditioning dose without a separate cardio day."
+];
+// What this week does for you. Facts, not hype.
+window.PROGRAM.weekWhy = function(w){
+  if(w<=2) return {t:"Ramp: teach the body the work", b:"Your muscle adapts in weeks but tendons and joints take months. Two sets and stopping 3 reps short lets you practise form, find starting weights and avoid the soreness spike that makes people quit. Sprints are on a bike or incline so the tendons see speed without the impact."};
+  if(w%5===0) return {t:"Deload: where the growth gets locked in", b:"Fatigue builds faster than fitness over four hard weeks. About 40 percent fewer sets with the same weights keeps strength while joints and nervous system recover. Strength holds well on reduced volume for a week or two. Retest your benchmarks now so you can see real progress."};
+  if(w%5===1) return {t:"Block restart: new weights, clean reps", b:"Start each lift where last block's top set ended, minus a rep. Double progression says: hit the top of the rep range on every set, then add weight. Small steady jumps beat big ones for tendon health and keep progress measurable week to week."};
+  if(w%5===2) return {t:"Build: reps go up at the same weight", b:"Muscle growth follows total hard sets near failure and progressive tension. Beating last week's reps by one is progressive overload in its simplest form. Weights stay put until every set reaches the top of the range."};
+  if(w%5===3) return {t:"Overload: weight goes up where earned", b:"Any lift where you hit the top reps on every set gets heavier now. The heavier load forces new adaptation. This is the main answer to slow progress: a rule that tells you when to add weight so you never guess."};
+  return {t:"Peak: hardest week before deload", b:"Highest accumulated fatigue and the best chance to set rep records. Stop compound lifts 1 to 2 reps short of failure, not at it. Sleep and protein matter most this week. A deload follows, so push cleanly."};
+};
