@@ -97,6 +97,15 @@ a{color:var(--blue)}
 .pop{animation:pop .35s ease-out}
 @keyframes pop{0%{transform:scale(.92)}60%{transform:scale(1.04)}100%{transform:scale(1)}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+.pj{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:12px 14px;margin-bottom:10px}
+.pj b{color:var(--tape);font:800 1.1rem var(--disp)} .pj p{margin:4px 0 0;font-size:.92rem}
+.cp{display:grid;grid-template-columns:auto 1fr;gap:6px 12px;align-items:start;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:12px 14px;margin-bottom:10px}
+.cp.now{border-color:var(--tape)}
+.cp .cpw{font:800 1.3rem var(--disp);color:var(--blue)}
+.cp p{margin:0;font-size:.9rem}
+.cp .row{grid-column:1 / -1;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.cp input[type=text]{width:90px;height:38px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);text-align:center;font:600 1rem var(--sans)}
+.cp label{font-size:.85rem;color:var(--muted)}
 </style>
 </head>
 <body>
@@ -118,6 +127,14 @@ a{color:var(--blue)}
     <h2>Mobility routine</h2>
     <p class="fine" id="warm"></p>
     <ol class="mob" id="mob"></ol>
+  </section>
+  <section class="info">
+    <h2>Four month projection</h2>
+    <div id="proj"></div>
+    <p class="fine" id="projnote"></p>
+    <h2 style="margin-top:22px">Checkpoints for photos and film</h2>
+    <p class="fine">Tick when done. Weight and waist save on this device.</p>
+    <div id="cps"></div>
   </section>
   <section class="info">
     <h2>Watch more</h2>
@@ -324,6 +341,18 @@ a{color:var(--blue)}
   $("glu").innerHTML=G.glucose.map(function(m){return "<li>"+esc(m)+"</li>"}).join("");
   $("gsrc").innerHTML='Source: <a href="'+G.glucoseSource.url+'" target="_blank" rel="noopener">'+esc(G.glucoseSource.label)+'</a>. Doses are yours to set with your doctor.';
   $("src").innerHTML=G.sources.map(function(s){return '<li><a href="'+s.url+'" target="_blank" rel="noopener">'+esc(s.label)+'</a></li>'}).join("");
+  $("proj").innerHTML=G.projection.map(function(p){return '<div class="pj"><b>'+esc(p.when)+': '+esc(p.t)+'</b><p>'+esc(p.b)+'</p></div>'}).join("");
+  $("projnote").textContent=G.projectionNote;
+  var cp=S.get("tp_cp",{});
+  function renderCP(){
+    $("cps").innerHTML=G.checkpoints.map(function(c){
+      var d=cp[c.w]||{}, cur=(week>=c.w);
+      return '<div class="cp'+(week===c.w?' now':'')+'"><span class="cpw">Wk '+c.w+'</span><p>'+esc(c.film)+'</p><div class="row"><label><input type="checkbox" data-w="'+c.w+'" data-f="done"'+(d.done?' checked':'')+'> Photos and film done</label><input type="text" inputmode="decimal" placeholder="lb" aria-label="Weight week '+c.w+'" value="'+esc(d.wt||"")+'" data-w="'+c.w+'" data-f="wt"><input type="text" inputmode="decimal" placeholder="waist in" aria-label="Waist week '+c.w+'" value="'+esc(d.ws||"")+'" data-w="'+c.w+'" data-f="ws"></div></div>';
+    }).join("");
+  }
+  $("cps").addEventListener("change",function(ev){var t=ev.target,w=t.getAttribute("data-w");if(!w)return;cp[w]=cp[w]||{};var f=t.getAttribute("data-f");if(f==="done")cp[w].done=t.checked;else cp[w][f==="wt"?"wt":"ws"]=t.value.replace(/[^0-9.]/g,"");S.set("tp_cp",cp)});
+  renderCP();
+  $("wm").addEventListener("click",renderCP);$("wp").addEventListener("click",renderCP);
   $("reset").onclick=function(){
     Object.keys(log).forEach(function(k){if(k.indexOf(week+"|")===0)delete log[k]}); save(); render();
   };
